@@ -1,8 +1,7 @@
 package org.datadriventest.testcases;
 
 import org.datadriven.keywords.ApplicationKeywords;
-import org.datadriven.keywords.GenericKeywords;
-import org.datadriven.keywords.ValidationKeywords;
+import org.testng.annotations.Test;
 
 public class CreatePortfolioTest extends ApplicationKeywords {
 
@@ -17,15 +16,21 @@ public class CreatePortfolioTest extends ApplicationKeywords {
         8. click on create portfolio link
     */
 
-    public void createPortfolioTest() {
+    @Test
+    public void createPortfolioTest() throws InterruptedException {
         ApplicationKeywords app = new ApplicationKeywords();
 
         app.openBrowser("chrome");
-        app.click();
-        app.type("username");
-        app.type("password");
-        app.click();
-        app.validateTitle();
-        app.click();
+        app.openURL("https://www.rediff.com/");
+        app.click("//*[@id='prof_icon']");
+        app.type("login1", "romanreigns900");
+        app.type("password", "The7Big@Dog");
+        app.click("//button[@class='signin-btn']");
+//        app.enterCaptcha("captchaimg"); // Enter captcha manually
+        Thread.sleep(30000);
+        app.validateTitle("Rediffmail");
+//        app.click("");
+
+        app.tearDown();
     }
 }
