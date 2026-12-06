@@ -20,11 +20,11 @@ public class CreatePortfolioTest extends ApplicationKeywords {
     public void createPortfolioTest() throws InterruptedException {
         ApplicationKeywords app = new ApplicationKeywords();
 
-        app.openBrowser("chrome");
-        app.openURL("https://www.rediff.com/");
+        app.openBrowser("browser_name");
+        app.openURL("URL");
         app.click("//*[@id='prof_icon']");
-        app.type("login1", "romanreigns900");
-        app.type("password", "The7Big@Dog");
+        app.type("username_xpath", "username");
+        app.type("password_xpath", "password");
         app.click("//button[@class='signin-btn']");
 //        app.enterCaptcha("captchaimg"); // Enter captcha manually
         Thread.sleep(30000);
